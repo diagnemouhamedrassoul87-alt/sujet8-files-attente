@@ -1,0 +1,212 @@
+/* Style aligné sur le module authentification / admin de Ndeye Fatou */
+
+:root {
+    --purple: #5b2a9d;
+    --purple-dark: #4a2280;
+    --purple-light: #7c4fd6;
+    --green-bg: #e3f7e8;
+    --green-text: #1f7a34;
+    --gray-bg: #f5f5f7;
+    --border: #e2e2e8;
+    --text-main: #1c1c26;
+    --text-muted: #6b6b78;
+    --red: #c0392b;
+    --red-bg: #fceaea;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--gray-bg);
+    color: var(--text-main);
+}
+
+/* ---------- NAVBAR ---------- */
+
+.navbar {
+    background: var(--purple);
+    color: white;
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar .brand { font-weight: bold; font-size: 15px; }
+
+.navbar .nav-right { font-size: 13px; }
+.navbar .nav-right a {
+    color: white;
+    text-decoration: underline;
+    margin-left: 14px;
+}
+
+/* ---------- CONTAINER ---------- */
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 24px 20px;
+}
+
+.welcome-banner {
+    background: var(--green-bg);
+    color: var(--green-text);
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.error-banner {
+    background: var(--red-bg);
+    color: var(--red);
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+h1.page-title { font-size: 20px; margin: 0 0 18px 0; }
+
+/* ---------- STAT CARDS ---------- */
+
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+}
+
+.stat-card .value { font-size: 28px; font-weight: bold; margin-bottom: 4px; }
+.stat-card .label { font-size: 13px; color: var(--text-muted); }
+.stat-card .value.green { color: var(--green-text); }
+.stat-card .value.gray { color: var(--text-muted); }
+
+/* ---------- LINKS ROW (actions) ---------- */
+
+.actions-row { margin-bottom: 24px; font-size: 14px; }
+.actions-row a, .actions-row button.link-style {
+    color: var(--purple);
+    text-decoration: underline;
+    margin-right: 18px;
+    background: none;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 0;
+}
+
+/* ---------- TABLE ---------- */
+
+.section-title { font-size: 16px; font-weight: bold; margin: 0 0 12px 0; }
+
+table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+table.data-table th {
+    background: var(--purple);
+    color: white;
+    text-align: left;
+    padding: 10px 14px;
+    font-size: 13px;
+}
+
+table.data-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+table.data-table tr:last-child td { border-bottom: none; }
+
+.status-tag {
+    font-size: 12px;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+.status-tag.waiting { background: #fff2d9; color: #a06b00; }
+.status-tag.active { background: var(--green-bg); color: var(--green-text); }
+
+/* ---------- BUTTONS ---------- */
+
+.btn {
+    display: inline-block;
+    background: var(--purple);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+}
+.btn:hover { background: var(--purple-dark); }
+.btn-secondary { background: white; color: var(--purple); border: 1px solid var(--purple); }
+.btn-secondary:hover { background: #f3edfb; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---------- LOGIN CARD ---------- */
+
+.login-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 90vh;
+}
+
+.login-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px 32px;
+    width: 100%;
+    max-width: 340px;
+}
+
+.login-card h2 { margin: 0 0 18px 0; color: var(--purple); font-size: 18px; }
+
+.form-group { margin-bottom: 14px; }
+.form-group label { display: block; font-size: 13px; margin-bottom: 5px; font-weight: bold; }
+.form-group input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.hint { font-size: 12px; color: var(--text-muted); margin-top: 14px; text-align: center; }
+
+/* ---------- TICKET BOX ---------- */
+
+.ticket-box {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 22px;
+    text-align: center;
+    margin-bottom: 18px;
+}
+.ticket-box .num { font-size: 34px; font-weight: bold; color: var(--purple); }
+.ticket-box .num.empty { color: var(--text-muted); font-size: 22px; }
+
+.msg-erreur { color: var(--red); font-size: 13px; margin-top: 8px; }

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Gestion des guichets — ESP{% endblock %}
+
+{% block content %}
+<h1 class="text-2xl font-bold text-taupe-800 mb-4">Guichets</h1>
+
+<form method="POST" action="{{ url_for('admin.creer_guichet') }}" class="flex gap-2 mb-6">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+  <input name="nom" placeholder="Nom du guichet" required class="border border-taupe-200 rounded-xl px-3 py-2 flex-1">
+  <button class="bg-taupe-800 hover:bg-taupe-600 text-white px-4 py-2 rounded-xl transition">Ajouter</button>
+</form>
+
+<table class="w-full bg-white shadow-sm border border-taupe-100 rounded-2xl overflow-hidden text-sm">
+  <thead class="bg-taupe-800 text-white">
+    <tr>
+      <th class="p-3 text-left">Nom</th>
+      <th class="p-3 text-left">Statut</th>
+      <th class="p-3 text-left">Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for g in guichets %}
+    <tr class="border-b border-taupe-100">
+      <td class="p-3">{{ g.nom }}</td>
+      <td class="p-3">
+        {% if g.statut == 'actif' %}
+          <span class="text-green-700">Actif</span>
+        {% else %}
+          <span class="text-taupe-400">Inactif</span>
+        {% endif %}
+      </td>
+      <td class="p-3">
+        <form method="POST" action="{{ url_for('admin.basculer_statut_guichet', id_guichet=g.id_guichet) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+          <button class="underline text-taupe-800">
+            {{ "Désactiver" if g.statut == "actif" else "Activer" }}
+          </button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="3" class="p-3 text-taupe-400">Aucun guichet créé.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

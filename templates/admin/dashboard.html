@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Tableau de bord administrateur — ESP{% endblock %}
+
+{% block content %}
+<h1 class="text-2xl font-bold text-taupe-800 mb-6">Tableau de bord administrateur</h1>
+
+<div class="grid grid-cols-3 gap-4 mb-8">
+  <div class="bg-white shadow-sm border border-taupe-100 rounded-2xl p-5 text-center">
+    <p class="text-3xl font-bold text-taupe-800">{{ nb_guichets_ouverts }}</p>
+    <p class="text-sm text-taupe-400">Guichets ouverts</p>
+  </div>
+  <div class="bg-white shadow-sm border border-taupe-100 rounded-2xl p-5 text-center">
+    <p class="text-3xl font-bold text-taupe-800">{{ nb_tickets_attente }}</p>
+    <p class="text-sm text-taupe-400">Tickets en attente</p>
+  </div>
+  <div class="bg-white shadow-sm border border-taupe-100 rounded-2xl p-5 text-center">
+    <p class="text-3xl font-bold text-taupe-800">{{ nb_tickets_traites_jour }}</p>
+    <p class="text-sm text-taupe-400">Tickets traités aujourd'hui</p>
+  </div>
+</div>
+
+<div class="flex gap-4 text-sm">
+  <a href="{{ url_for('admin.liste_utilisateurs') }}" class="underline text-taupe-800">Gérer les utilisateurs</a>
+  <a href="{{ url_for('admin.liste_guichets') }}" class="underline text-taupe-800">Gérer les guichets</a>
+  <a href="{{ url_for('admin.liste_sessions') }}" class="underline text-taupe-800">Superviser les sessions</a>
+  <a href="{{ url_for('admin.statistiques') }}" class="underline text-taupe-800">Statistiques</a>
+</div>
+{% endblock %}

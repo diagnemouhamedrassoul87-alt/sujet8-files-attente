@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Guichetier - Sujet 8</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    <div class="brand">Sujet 8 — Files d'Attente</div>
+    <div class="nav-right">
+        {{ current_user.prenom }} {{ current_user.nom }} (guichetier)
+        <a href="{{ url_for('auth.logout') }}">Déconnexion</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="welcome-banner">Bienvenue, {{ current_user.prenom }} !</div>
+
+    <h1 class="page-title">
+        Tableau de bord guichetier
+        {% if session_active %} — {{ session_active.guichet_nom }}{% endif %}
+    </h1>
+
+    <div class="stats-row">
+        <div class="stat-card">
+            <div class="value {{ 'green' if session_active else 'gray' }}" id="statut-valeur">
+                {{ 'Ouverte' if session_active else 'Fermée' }}
+            </div>
+            <div class="label">Statut de la session</div>
+        </div>
+        <div class="stat-card">
+            <div class="value" id="nb-attente-stat">{{ file_attente|length }}</div>
+            <div class="label">Tickets en attente</div>
+        </div>
+        <div class="stat-card">
+            <div class="value" id="nb-traites-stat">{{ nb_tickets_traites }}</div>
+            <div class="label">Tickets traités aujourd'hui</div>
+        </div>
+    </div>
+
+    <div class="actions-row">
+        <button id="btn-ouvrir" class="link-style" onclick="ouvrirSession()" {{ 'style=display:none;' if session_active }}>Ouvrir la session</button>
+        <button id="btn-fermer" class="link-style" onclick="fermerSession()" {{ 'style=display:none;' if not session_active }}>Fermer la session</button>
+        <button id="btn-appeler" class="link-style" onclick="appelerTicket()">Appeler le suivant</button>
+        <button id="btn-terminer" class="link-style" onclick="terminerTicket()">Terminer le ticket en cours</button>
+    </div>
+
+    <p id="msg-erreur" class="msg-erreur"></p>
+
+    <div class="ticket-box">
+        <div class="label" style="font-size:13px; color:var(--text-muted); margin-bottom:6px;">Ticket en cours de traitement</div>
+        <div class="num {{ '' if ticket_en_cours else 'empty' }}" id="numero-en-cours">
+            {{ ticket_en_cours.numero if ticket_en_cours else 'Aucun ticket en cours' }}
+        </div>
+    </div>
+
+    <div class="section-title">File d'attente</div>
+    <table class="data-table">
+        <thead>
+            <tr><th>Numéro</th><th>Statut</th></tr>
+        </thead>
+        <tbody id="liste-attente">
+            {% for t in file_attente %}
+            <tr>
+                <td>{{ t.numero }}</td>
+                <td><span class="status-tag waiting">en attente</span></td>
+            </tr>
+            {% else %}
+            <tr><td colspan="2" style="color:var(--text-muted);">Aucun ticket en attente</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/guichetier.js') }}"></script>
+</body>
+</html>

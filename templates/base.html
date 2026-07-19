@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}File d'Attente ESP{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            taupe: {
+              50:  '#F5F3FF',
+              100: '#EDE9FE',
+              200: '#DDD6FE',
+              400: '#A78BFA',
+              600: '#7C3AED',
+              800: '#5B21B6',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-taupe-50 min-h-screen font-sans text-taupe-800">
+
+  <!-- Navbar -->
+  <nav class="bg-taupe-800 text-white shadow-md">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="text-lg font-bold tracking-wide">ESP — File d'Attente</span>
+        <span class="text-xs text-taupe-200 hidden sm:inline">Guichet de Paiement</span>
+      </div>
+      <div class="flex items-center gap-4 text-sm">
+        {% if current_user.is_authenticated %}
+          <span class="text-taupe-200">{{ current_user.prenom }}</span>
+          <a href="{{ url_for('auth.logout') }}"
+             class="bg-taupe-600 hover:bg-taupe-400 px-3 py-1 rounded transition">
+            Déconnexion
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenu principal -->
+  <main class="max-w-5xl mx-auto px-4 py-8">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="mb-4 px-4 py-3 rounded text-sm
+            {% if category == 'error' %}bg-red-100 text-red-700 border border-red-300
+            {% elif category == 'success' %}bg-green-100 text-green-700 border border-green-300
+            {% else %}bg-taupe-100 text-taupe-800 border border-taupe-200{% endif %}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-16 border-t border-taupe-200 py-4 text-center text-xs text-taupe-400">
+    Projet Tutoré · Sujet 8 · L2 GLSI — ESP/UCAD · 2025–2026
+  </footer>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Connexion — ESP{% endblock %}
+
+{% block content %}
+<div class="max-w-sm mx-auto mt-8">
+
+  <div class="mb-8 text-center">
+    <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-taupe-800 text-white text-2xl mb-3">
+      🔐
+    </div>
+    <h1 class="text-2xl font-bold text-taupe-800">Connexion</h1>
+    <p class="text-taupe-400 text-sm mt-1">Guichet de paiement — ESP</p>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-sm border border-taupe-100 p-6">
+    <form method="POST" action="{{ url_for('auth.login') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+
+      <div class="mb-4">
+        <label class="block text-sm font-semibold text-taupe-700 mb-1">Email</label>
+        <input type="email" name="email" required
+               class="w-full border border-taupe-200 rounded-xl px-3 py-2
+                      focus:outline-none focus:ring-2 focus:ring-taupe-400"/>
+      </div>
+
+      <div class="mb-6">
+        <label class="block text-sm font-semibold text-taupe-700 mb-1">Mot de passe</label>
+        <input type="password" name="mot_de_passe" required
+               class="w-full border border-taupe-200 rounded-xl px-3 py-2
+                      focus:outline-none focus:ring-2 focus:ring-taupe-400"/>
+      </div>
+
+      <button type="submit"
+              class="w-full py-3 rounded-xl font-semibold text-white
+                     bg-taupe-800 hover:bg-taupe-600 transition">
+        Se connecter
+      </button>
+    </form>
+  </div>
+
+</div>
+{% endblock %}

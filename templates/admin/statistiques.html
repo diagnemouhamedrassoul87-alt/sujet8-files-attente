@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Statistiques — ESP{% endblock %}
+
+{% block content %}
+<h1 class="text-2xl font-bold text-taupe-800 mb-1">Statistiques du jour</h1>
+<p class="text-sm text-taupe-400 mb-4">{{ aujourdhui.strftime("%d/%m/%Y") }}</p>
+
+<table class="w-full bg-white shadow-sm border border-taupe-100 rounded-2xl overflow-hidden text-sm">
+  <thead class="bg-taupe-800 text-white">
+    <tr>
+      <th class="p-3 text-left">Guichet</th>
+      <th class="p-3 text-left">Tickets traités</th>
+      <th class="p-3 text-left">Temps moyen (min)</th>
+      <th class="p-3 text-left">Tickets annulés</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for s in stats %}
+    <tr class="border-b border-taupe-100">
+      <td class="p-3">{{ s.guichet_nom }}</td>
+      <td class="p-3">{{ s.nb_traites }}</td>
+      <td class="p-3">{{ "%.1f"|format(s.temps_moyen) if s.temps_moyen is not none else "—" }}</td>
+      <td class="p-3">{{ s.nb_annules }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4" class="p-3 text-taupe-400">Aucune statistique disponible.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

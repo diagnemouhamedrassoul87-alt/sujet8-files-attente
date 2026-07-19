@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Gestion des utilisateurs — ESP{% endblock %}
+
+{% block content %}
+<div class="flex justify-between items-center mb-4">
+  <h1 class="text-2xl font-bold text-taupe-800">Utilisateurs</h1>
+  <a href="{{ url_for('admin.creer_utilisateur_route') }}"
+     class="bg-taupe-800 hover:bg-taupe-600 text-white px-4 py-2 rounded-xl text-sm transition">+ Nouvel utilisateur</a>
+</div>
+
+<table class="w-full bg-white shadow-sm border border-taupe-100 rounded-2xl overflow-hidden text-sm">
+  <thead class="bg-taupe-800 text-white">
+    <tr>
+      <th class="p-3 text-left">Nom</th>
+      <th class="p-3 text-left">Email</th>
+      <th class="p-3 text-left">Rôle</th>
+      <th class="p-3 text-left">Statut</th>
+      <th class="p-3 text-left">Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for u in utilisateurs %}
+    <tr class="border-b border-taupe-100">
+      <td class="p-3">{{ u.prenom }} {{ u.nom }}</td>
+      <td class="p-3">{{ u.email }}</td>
+      <td class="p-3">{{ u.role }}</td>
+      <td class="p-3">
+        {% if u.actif %}
+          <span class="text-green-700">Actif</span>
+        {% else %}
+          <span class="text-red-700">Désactivé</span>
+        {% endif %}
+      </td>
+      <td class="p-3">
+        {% if u.actif %}
+        <form method="POST" action="{{ url_for('admin.desactiver_utilisateur', id_utilisateur=u.id_utilisateur) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+          <button class="text-red-700 underline">Désactiver</button>
+        </form>
+        {% else %}
+        <form method="POST" action="{{ url_for('admin.activer_utilisateur', id_utilisateur=u.id_utilisateur) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+          <button class="text-green-700 underline">Réactiver</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

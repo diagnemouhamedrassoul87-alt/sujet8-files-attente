@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Nouvel utilisateur — ESP{% endblock %}
+
+{% block content %}
+<div class="max-w-md bg-white shadow-sm border border-taupe-100 rounded-2xl p-6">
+  <h1 class="text-xl font-bold text-taupe-800 mb-4">Créer un utilisateur</h1>
+  <form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+
+    <label class="block text-sm font-medium mb-1 text-taupe-700">Prénom</label>
+    <input name="prenom" required class="w-full border border-taupe-200 rounded-xl px-3 py-2 mb-3">
+
+    <label class="block text-sm font-medium mb-1 text-taupe-700">Nom</label>
+    <input name="nom" required class="w-full border border-taupe-200 rounded-xl px-3 py-2 mb-3">
+
+    <label class="block text-sm font-medium mb-1 text-taupe-700">Email</label>
+    <input type="email" name="email" required class="w-full border border-taupe-200 rounded-xl px-3 py-2 mb-3">
+
+    <label class="block text-sm font-medium mb-1 text-taupe-700">Mot de passe</label>
+    <input type="password" name="mot_de_passe" required class="w-full border border-taupe-200 rounded-xl px-3 py-2 mb-3">
+
+    <label class="block text-sm font-medium mb-1 text-taupe-700">Rôle</label>
+    <select name="role" class="w-full border border-taupe-200 rounded-xl px-3 py-2 mb-5">
+      <option value="etudiant">Étudiant</option>
+      <option value="guichetier">Guichetier</option>
+      <option value="administrateur">Administrateur</option>
+    </select>
+
+    <button type="submit" class="w-full bg-taupe-800 hover:bg-taupe-600 text-white py-2 rounded-xl transition">Créer</button>
+  </form>
+</div>
+{% endblock %}
